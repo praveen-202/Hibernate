@@ -1,0 +1,39 @@
+
+# Maven build files
+target/
+
+# Java compiled files
+*.class
+
+# Eclipse / STS
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+
+# Environment and sensitive files
+.env
+application-local.properties
+
+
+cat << 'EOF' >> .gitignore
+
+# Eclipse Workspace files (CRITICAL since git is in /d/hibernate)
+.metadata/
+.recommenders/
+RemoteSystemsTempFiles/
+*.bak
+*.swp
+*~.nib
+
+# Packaged Java archives
+*.jar
+*.war
+*.ear
+
+# Windows OS files
+Thumbs.db
+Desktop.ini
+EOF
