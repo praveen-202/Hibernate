@@ -4,7 +4,11 @@ import com.pk.dao.StudentDAO;
 import com.pk.dao.impl.StudentDAOImpl;
 import com.pk.entity.Address;
 import com.pk.entity.StudentCompsiteKey;
+import com.pk.entity.StudentDetailsEntity;
+import com.pk.entity.StudentDetailsKey;
 import com.pk.entity.StudentEntity;
+
+import jakarta.persistence.IdClass;
 
 public class Tester {
 
@@ -57,9 +61,9 @@ public class Tester {
 		 * save a student entity---------===================================
 		 */
 
-		StudentCompsiteKey compsiteKey = new StudentCompsiteKey();
-		compsiteKey.setRollNumber(101);
-		compsiteKey.setSection("D");
+//		StudentCompsiteKey compsiteKey = new StudentCompsiteKey();
+//		compsiteKey.setRollNumber(101);
+//		compsiteKey.setSection("D");
 
 
 //		Address address = new Address();
@@ -77,11 +81,25 @@ public class Tester {
 		
 		/* fetch student entity ======================= */
 
-		StudentEntity student = dao.fetchStudent(compsiteKey);
-		System.out.println("Student Name: " + student.getStudentName());
-		System.out.println("Student Marks: " + student.getMarks());
-		System.out.println("Student Section: " + compsiteKey.getSection());
-		System.out.println("Student Address: " + student.address);
+//		StudentEntity student = dao.fetchStudent(compsiteKey);
+//		System.out.println("Student Name: " + student.getStudentName());
+//		System.out.println("Student Marks: " + student.getMarks());
+//		System.out.println("Student Section: " + compsiteKey.getSection());
+//		System.out.println("Student Address: " + student.address);
+		
+		
 
+		/* @IdClass Implementation  */
+//		StudentDetailsKey key = new StudentDetailsKey();
+//		key.setRollNumber(1001);
+//		key.setSection("A");
+		
+		StudentDetailsEntity studentDetailsEntity = new StudentDetailsEntity();
+		studentDetailsEntity.setCourse("Java Backend");
+		studentDetailsEntity.setFees(10000.0);
+		studentDetailsEntity.setRollNumber(1001);
+		studentDetailsEntity.setSection("A");
+		
+		dao.saveStudentDetails(studentDetailsEntity);
 	}
 }

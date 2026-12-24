@@ -10,7 +10,8 @@
 
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-        <class>com.pk.entity.StudentEntity</class>
+     <!--    <class>com.pk.entity.StudentEntity</class> --><!--remove this comment before createing StudentEntity Object  -->
+        <class>com.pk.entity.StudentDetailsEntity</class>
 
         <properties>
 
